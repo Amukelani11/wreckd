@@ -1,0 +1,145 @@
+{/* Step 5: Review */}
+                {step === 4 && (
+                    <View>
+                        <Text style={styles.sectionTitle}>Review Your Listing</Text>
+
+                        {/* 1. LISTING PREVIEW CARD */}
+                        <View style={styles.previewCard}>
+                            {photos.length > 0 && (
+                                <Image
+                                    source={{ uri: photos[0] }}
+                                    style={styles.previewPhoto}
+                                    resizeMode="cover"
+                                />
+                            )}
+                            <View style={styles.previewCardDetails}>
+                                <Text style={styles.previewTitle}>
+                                    {year} {make} {formatModelName(model)}
+                                </Text>
+                                <Text style={styles.previewPrice}>{formatDisplayPrice(price)}</Text>
+                                {negotiable && <Text style={styles.previewNegotiable}>Negotiable</Text>}
+                                
+                                <View style={styles.previewBadges}>
+                                    <View style={styles.previewBadge}>
+                                        <Text style={styles.previewBadgeText}>
+                                            {DAMAGE_TYPES.find((d) => d.value === damageType)?.label || damageType}
+                                        </Text>
+                                    </View>
+                                </View>
+
+                                <Text style={styles.previewLocation}>
+                                    {city}, {province}
+                                </Text>
+                            </View>
+                        </View>
+
+                        {/* 2. LISTING SUMMARY CARD */}
+                        <Text style={styles.summaryTitle}>Listing Summary</Text>
+                        <View style={styles.summaryCard}>
+                            {damageType && (
+                                <>
+                                    <View style={styles.summaryRow}>
+                                        <Text style={styles.summaryLabel}>Damage</Text>
+                                        <Text style={styles.summaryValue}>
+                                            {DAMAGE_TYPES.find((d) => d.value === damageType)?.label || damageType}
+                                        </Text>
+                                    </View>
+                                    <View style={styles.summaryDivider} />
+                                </>
+                            )}
+                            {repairComplexity && (
+                                <>
+                                    <View style={styles.summaryRow}>
+                                        <Text style={styles.summaryLabel}>Complexity</Text>
+                                        <Text style={styles.summaryValue}>
+                                            {REPAIR_COMPLEXITIES.find((r) => r.value === repairComplexity)?.label || repairComplexity}
+                                        </Text>
+                                    </View>
+                                    <View style={styles.summaryDivider} />
+                                </>
+                            )}
+                            {mileage ? (
+                                <>
+                                    <View style={styles.summaryRow}>
+                                        <Text style={styles.summaryLabel}>Mileage</Text>
+                                        <Text style={styles.summaryValue}>{parseInt(mileage).toLocaleString('en-ZA')} Km</Text>
+                                    </View>
+                                    <View style={styles.summaryDivider} />
+                                </>
+                            ) : null}
+                            {transmission && (
+                                <>
+                                    <View style={styles.summaryRow}>
+                                        <Text style={styles.summaryLabel}>Transmission</Text>
+                                        <Text style={[styles.summaryValue, { textTransform: 'capitalize' }]}>{transmission}</Text>
+                                    </View>
+                                    <View style={styles.summaryDivider} />
+                                </>
+                            )}
+                            {fuelType && (
+                                <>
+                                    <View style={styles.summaryRow}>
+                                        <Text style={styles.summaryLabel}>Fuel</Text>
+                                        <Text style={[styles.summaryValue, { textTransform: 'capitalize' }]}>{fuelType}</Text>
+                                    </View>
+                                    <View style={styles.summaryDivider} />
+                                </>
+                            )}
+                            {driveType && (
+                                <>
+                                    <View style={styles.summaryRow}>
+                                        <Text style={styles.summaryLabel}>Drive</Text>
+                                        <Text style={[styles.summaryValue, { textTransform: 'uppercase' }]}>{driveType}</Text>
+                                    </View>
+                                    <View style={styles.summaryDivider} />
+                                </>
+                            )}
+                            {city && province && (
+                                <>
+                                    <View style={styles.summaryRow}>
+                                        <Text style={styles.summaryLabel}>Location</Text>
+                                        <Text style={styles.summaryValue}>{city}, {province}</Text>
+                                    </View>
+                                    <View style={styles.summaryDivider} />
+                                </>
+                            )}
+                            {photos.length > 0 && (
+                                <>
+                                    <View style={styles.summaryRow}>
+                                        <Text style={styles.summaryLabel}>Photos</Text>
+                                        <Text style={styles.summaryValue}>{photos.length} Photos</Text>
+                                    </View>
+                                    <View style={styles.summaryDivider} />
+                                </>
+                            )}
+                            {contactPreference && (
+                                <View style={styles.summaryRow}>
+                                    <Text style={styles.summaryLabel}>Contact</Text>
+                                    <Text style={styles.summaryValue}>
+                                        {contactPreference === 'both' ? 'WhatsApp and Messages' : 
+                                         contactPreference === 'whatsapp' ? 'WhatsApp' : 'Messages'}
+                                    </Text>
+                                </View>
+                            )}
+                        </View>
+
+                        {/* 3. EDIT SECTIONS */}
+                        <View style={styles.editLinksWrapper}>
+                            <TouchableOpacity onPress={() => setStep(0)}>
+                                <Text style={styles.editLinkText}>Edit Photos</Text>
+                            </TouchableOpacity>
+                            <Text style={styles.editLinkDot}>·</Text>
+                            <TouchableOpacity onPress={() => setStep(1)}>
+                                <Text style={styles.editLinkText}>Edit Vehicle</Text>
+                            </TouchableOpacity>
+                            <Text style={styles.editLinkDot}>·</Text>
+                            <TouchableOpacity onPress={() => setStep(2)}>
+                                <Text style={styles.editLinkText}>Edit Damage</Text>
+                            </TouchableOpacity>
+                            <Text style={styles.editLinkDot}>·</Text>
+                            <TouchableOpacity onPress={() => setStep(3)}>
+                                <Text style={styles.editLinkText}>Edit Pricing</Text>
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+                )}
